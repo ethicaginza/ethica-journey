@@ -236,7 +236,6 @@ summary::-webkit-details-marker{display:none}
 .row .bd>p:first-child{color:var(--text)}
 .row .for{margin-top:8px;font-size:14px;line-height:1.8;color:var(--mute)}
 .ln{display:flex;min-height:52px;margin-top:14px}
-.drk{margin-top:30px;font-size:14.5px;color:var(--text)}
 .how{margin-top:40px;padding:26px 20px;background:var(--stone2);border:1px solid var(--line)}
 .how h3{font-size:19px}
 .how ol{margin-top:12px;display:grid;gap:10px;counter-reset:n}
