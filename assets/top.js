@@ -74,7 +74,7 @@
   var hr = (new Date().getUTCHours() + 9) % 24;
   $('.dk .tel').classList.toggle('shut', hr < 12 || hr >= 17);
 
-  /* 店内の写真は一度だけ引く。スプーンの写真は、見えている間ゆっくり寄る（画面から出たら元に戻す） */
+  /* 店内の写真とスプーンの写真は、見えている間ゆっくり寄る（画面から出たら元に戻す） */
   function watch(el, inn, out, th) {
     if (!IO) { inn(el); return; }
     new IntersectionObserver(function (es) {
@@ -83,7 +83,7 @@
     }, { threshold: [0, th] }).observe(el);
   }
   var addIn = function (el) { el.classList.add('in'); }, delIn = function (el) { el.classList.remove('in'); };
-  $$('.zoom').forEach(function (el) { watch(el, addIn, null, 0.12); });
+  $$('.zoom').forEach(function (el) { watch(el, addIn, delIn, 0.3); });
   $$('.spoon').forEach(function (el) { watch(el, addIn, delIn, 0.3); });
 
   /* コースの一覧：開くのは1つだけ */
@@ -162,14 +162,42 @@
     var yes = function () { ok[i] = true; }, no = function () { ok[i] = undefined; };
     if (im.decode) im.decode().then(yes, no); else { im.onload = yes; im.onerror = no; }
   }
+  function wopt(el) {
+    return { ambient: coarse ? 0 : 2600, pert: coarse ? 0.06 : 0.03, zoomFrom: 1, zoomTo: 1, pan: 0, panY: 0, period: 14, dpr: 2, lite: coarse, thr: coarse ? 0.015 : 0.03,
+      touch: { r: 42, s: 0.2, move: 0.06, echo: true },
+      onLost: function () { el.classList.remove('water'); }, onBack: function () { el.classList.add('water'); } };
+  }
+  /* コンセプトの背景：最初の画面の2枚目と同じ写真。近づいたら、青い部分だけを同じ水面にする */
+  function pool() {
+    var el = $('.hbg'), sec = el && el.closest('section'), cv = el && el.querySelector('canvas'), im = el && el.querySelector('img');
+    if (!cv || !IO || reduce) return;
+    var made = false;
+    var make = function () {
+      if (made || !im.naturalWidth) return;
+      made = true;
+      try {
+        var o = wopt(el);
+        /* 文字のために背景を暗くしてある分、光を少しだけ強める。スマホは岩の近くを押すことが多いので、岩の色を水の中へ引き込みすぎないようにする */
+        o.glint = 0.55; if (coarse) o.pert = 0.04;
+        o.mask = { landscape: MASK, portrait: MASK };
+        var r = new w.EthicaRipple(cv, im.currentSrc || im.src, o);
+        if (!r.ok) return;
+        r.start(function () { el.classList.add('water'); });
+        r.bind(sec);
+      } catch (e) {}
+    };
+    new IntersectionObserver(function (es, ob) {
+      if (!es[es.length - 1].isIntersecting) return;
+      ob.disconnect();
+      if (im.complete && im.naturalWidth) make(); else { im.loading = 'eager'; im.addEventListener('load', make); }
+    }, { rootMargin: '300px 0px' }).observe(el);
+  }
   function water(i) {
     if (rip[i] || reduce || !w.EthicaRipple) return;
     var el = sls[i], im = el.querySelector('img'), cv = el.querySelector('canvas');
     if (!cv || !im.naturalWidth) return;
     try {
-      var o = { ambient: coarse ? 0 : 2600, pert: coarse ? 0.06 : 0.03, zoomFrom: 1, zoomTo: 1, pan: 0, panY: 0, period: 14, dpr: 2, lite: coarse, thr: coarse ? 0.015 : 0.03,
-        touch: { r: 42, s: 0.2, move: 0.06, echo: true },
-        onLost: function () { el.classList.remove('water'); }, onBack: function () { el.classList.add('water'); } };
+      var o = wopt(el);
       if (i === 0) { o.zoomTo = 1.2; o.panY = 0.02; o.dpr = 3; } else o.mask = { landscape: MASK, portrait: MASK };
       var r = new w.EthicaRipple(cv, im.currentSrc || im.src, o);
       if (!r.ok) return;
@@ -206,7 +234,7 @@
       if (reduce) return;
       var s = d.createElement('script');
       s.src = hero.getAttribute('data-js');
-      s.onload = function () { water(0); };
+      s.onload = function () { water(0); pool(); };
       d.body.appendChild(s);
     }, { timeout: 1500 });
   });

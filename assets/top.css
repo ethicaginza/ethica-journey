@@ -111,6 +111,7 @@ h1{font-size:clamp(33px,9.5vw,44px);line-height:1.38;letter-spacing:.09em;margin
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .hbg{position:absolute;inset:0 0 auto;height:min(72%,560px);z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),transparent);mask-image:linear-gradient(#000 calc(100% - 130px),transparent)}
 .hbg img{width:100%;height:100%;object-fit:cover;max-width:none}
+.hbg canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .8s}.hbg.water canvas{opacity:1}
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--cave),rgba(6,8,7,.58) 90px,rgba(6,8,7,.72) 60%,rgba(6,8,7,.9))}
 .film{position:relative;margin:34px calc(var(--gut)*-1) 0}
 .film .v{position:relative;aspect-ratio:4/5;background:#050605;overflow:hidden}
@@ -170,8 +171,9 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .big img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .spoon img{transform-origin:42% 41%;transform:scale(1)}
 .spoon.in img{transform:scale(1.2);transition:transform 14s cubic-bezier(.3,.1,.5,1)}
-.zoom img{transform:scale(1.07);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-.zoom.in img{transform:none}
+/* 店内の写真：奥へ歩いて入るように、ゆっくり寄る（画面を離れると元に戻る） */
+.zoom img{transform-origin:24% 42%;transform:scale(1)}
+.zoom.in img{transform:scale(1.2);transition:transform 14s cubic-bezier(.3,.1,.5,1)}
 .dish .spoon{margin:30px calc(var(--gut)*-1) 0}
 .vs{margin-top:22px;border:1px solid var(--line)}
 .vs div{padding:16px 18px}
@@ -353,7 +355,7 @@ footer a{display:inline-block;padding-block:10px}
   .sl.ph::after,.sl.cn::after{background:linear-gradient(90deg,rgba(6,8,7,.92) 12%,rgba(6,8,7,.74) 46%,rgba(6,8,7,.2) 84%)}
   h1{font-size:31px;margin-top:4px}.hero .lead{font-size:14.5px;margin-top:4px;max-width:26em}.hero .go{margin-top:10px;min-height:50px}.hero .w{padding-bottom:6px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.zoom img,.spoon.in img{transform:none}.js .rise{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.zoom.in img,.spoon.in img{transform:none}.js .rise{opacity:1;transform:none}}
 
 
 /* ---- 外国語のページ ---- */
