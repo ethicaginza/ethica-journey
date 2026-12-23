@@ -42,6 +42,10 @@
   w.addEventListener('resize', req);
   sync();
 
+  /* 電話の受付（12:00〜17:00 日本時間）の外は、受付時間を出す */
+  var hr = (new Date().getUTCHours() + 9) % 24;
+  $('.dk .tel').classList.toggle('shut', hr < 12 || hr >= 17);
+
   /* 大きな写真：画面に入ったら一度だけ、ゆっくり引く */
   var z = $$('.zoom');
   if ('IntersectionObserver' in w) {
