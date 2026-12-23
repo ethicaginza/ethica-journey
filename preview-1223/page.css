@@ -50,7 +50,7 @@ h2{font-size:clamp(27px,3.5vw,44px);line-height:1.48}
 .mb span::before,.mb span::after{content:""}
 .mb span::before{transform:translateY(-7px)}.mb span::after{transform:translateY(5.5px)}
 .open .mb span{background:transparent}.open .mb span::before{transform:translateY(0) rotate(45deg)}.open .mb span::after{transform:translateY(-1.5px) rotate(-45deg)}
-.mn{position:fixed;inset:0;z-index:25;padding:calc(var(--hd) + 12px) var(--gut) 32px;background:rgba(2,12,17,.97);overflow:auto;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.mn{position:fixed;inset:0;z-index:25;padding:calc(var(--hd) + 12px) var(--gut) 32px;background:#020c11;overflow:auto;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
 .open .mn{visibility:visible;opacity:1}
 .mn a:not(.go){display:block;padding:13px 0;font:500 20px/1.5 var(--f-h);letter-spacing:.05em;text-decoration:none;border-bottom:1px solid var(--line)}
 .mn .go{width:100%;margin-top:26px}
@@ -114,6 +114,7 @@ h1{font-size:clamp(37px,10.2vw,46px);line-height:1.34;margin-top:10px;text-shado
 .chef{background:#050708}
 .chef .ph{margin-inline:calc(var(--gut)*-1)}
 .chef .ph img{width:100%}
+@media(max-width:999px){.chef .tx{padding-top:32px}}
 .cr{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;font:500 17px/1.6 var(--f-h)}
 .cr b{font-weight:500}.cr span:not(.nw){color:var(--aqua);letter-spacing:.08em}
 .pl{display:inline-flex;align-items:center;gap:14px;min-height:56px;margin-top:16px;padding:0;border:0;background:none;color:var(--bone);font:inherit;text-align:left;cursor:pointer}
@@ -124,6 +125,7 @@ dialog{border:0;padding:54px 0 0;background:none;max-width:none;max-height:none;
 dialog::backdrop{background:rgba(1,6,9,.9)}
 dialog video{background:#000;height:min(84svh,calc(92vw*16/9));width:auto;aspect-ratio:9/16}
 dialog button{position:absolute;right:0;top:0;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;z-index:2}
+dialog button:focus-visible{outline-offset:-3px;border-radius:50%}
 
 /* 空間 */
 .cave{background:linear-gradient(#050708,var(--wood) 26%,var(--wood) 70%,#0a1216)}
