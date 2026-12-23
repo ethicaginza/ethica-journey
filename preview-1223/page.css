@@ -19,6 +19,7 @@ h2{font-size:clamp(27px,3.5vw,44px);line-height:1.48}
 .nw{white-space:nowrap}
 .w{max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
 .s{padding-block:clamp(64px,8.4vw,116px)}
+.lead+.lead{margin-top:12px}
 .lead{margin-top:18px;color:#dfe3df;max-width:33em;text-wrap:pretty}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:3px}
 ::selection{background:rgba(143,214,230,.3)}
@@ -94,7 +95,7 @@ h1{font-size:clamp(37px,10.2vw,46px);line-height:1.34;margin-top:10px;text-shado
 .log path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .log .bg{stroke:rgba(143,214,230,.28)}
 .log .fg{stroke:#a9e6f4;stroke-width:2;clip-path:inset(0 -20px calc(100% - var(--p,0%)) -20px)}
-.ax{display:flex;justify-content:space-between;width:var(--cw);margin:26px 0 -26px auto;font-size:13px;color:var(--mute)}
+.ax{display:flex;justify-content:space-between;white-space:nowrap;width:calc(var(--cw) + 28px);margin:26px 0 -26px auto;font-size:13px;color:var(--mute)}
 .trip .note{margin-top:18px}
 
 /* 料理 */
